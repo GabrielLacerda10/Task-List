@@ -7,12 +7,48 @@ const botaoAdicionar = document.getElementById("btn-adicionar");
 const spinner = document.getElementById("spinner");
 const textoBotao = document.getElementById("texto-botao");
 
+// RODADA 4 - LocalStorage
+
+let tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
+
+// Salvar tarefas no navegador
+function salvarTarefas() {
+    localStorage.setItem("tarefas", JSON.stringify(tarefas));
+}
+
+// Exibir uma tarefa na tela
+function exibirTarefa(valor, situacao) {
+    const tarefa = document.createElement("li");
+    tarefa.classList.add("tarefa");
+
+    const nome = document.createElement("span");
+    nome.textContent = valor;
+
+    const status = document.createElement("span");
+    status.classList.add(situacao);
+
+    status.textContent = situacao === "concluida"
+        ? "Concluída"
+        : "Pendente";
+
+    tarefa.appendChild(nome);
+    tarefa.appendChild(status);
+
+    lista.appendChild(tarefa);
+}
+
+// Recuperar tarefas salvas ao abrir a página
+tarefas.forEach(function(tarefa) {
+    exibirTarefa(tarefa.nome, tarefa.status);
+});
+
+// Formulário
 formulario.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const valor = input.value.trim();
 
-    // Validação do campo vazio
+    // Validação
     if (valor === "") {
         mensagemErro.textContent = "Digite uma tarefa antes de adicionar!";
         input.classList.add("campo-invalido");
@@ -33,20 +69,19 @@ formulario.addEventListener("submit", function(event) {
 
     setTimeout(function() {
 
-        const tarefa = document.createElement("li");
-        tarefa.classList.add("tarefa");
+        const novaTarefa = {
+            nome: valor,
+            status: "pendente"
+        };
 
-        const nome = document.createElement("span");
-        nome.textContent = valor;
+        // Adicionar ao array
+        tarefas.push(novaTarefa);
 
-        const status = document.createElement("span");
-        status.textContent = "Pendente";
-        status.classList.add("pendente");
+        // Salvar no localStorage
+        salvarTarefas();
 
-        tarefa.appendChild(nome);
-        tarefa.appendChild(status);
-
-        lista.appendChild(tarefa);
+        // Exibir na tela
+        exibirTarefa(novaTarefa.nome, novaTarefa.status);
 
         input.value = "";
 
