@@ -11,6 +11,10 @@
     <header>
         <h1>Task List</h1>
         <p>Organize suas tarefas</p>
+
+        <button type="button" id="btn-tema" aria-pressed="false">
+            🌙 Modo escuro
+        </button>
     </header>
 
     <main>
@@ -31,7 +35,6 @@
                         id="btn-adicionar">
 
                     <span id="spinner" class="spinner" hidden></span>
-
                     <span id="texto-botao">Adicionar</span>
 
                 </button>
@@ -39,7 +42,6 @@
 
             <p id="mensagem-erro" class="mensagem-erro"
                role="alert"></p>
-
         </form>
 
         <div class="filtros">
@@ -79,6 +81,7 @@
 
     <script src="formulario.js"></script>
     <script src="filtro.js"></script>
+    <script src="tema.js"></script>
 
 </body>
 </html>

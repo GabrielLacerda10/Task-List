@@ -1,221 +1,305 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f1f5f9;
-    color: #1e293b;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+  font-family: Arial, sans-serif;
+  background-color: #f1f5f9;
+  color: #1e293b;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
 }
 
 header {
-    background-color: #1e3a5f;
-    color: white;
-    text-align: center;
-    padding: 35px 20px;
+  background-color: #1e3a5f;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
 }
 
 h1 {
-    font-size: clamp(24px, 4vw, 36px);
+  font-size: clamp(24px, 4vw, 36px);
 }
 
 header p {
-    margin-top: 10px;
+  margin-top: 10px;
 }
 
 main {
-    width: 90%;
-    max-width: 850px;
-    margin: 35px auto;
-    flex: 1;
+  width: 90%;
+  max-width: 850px;
+  margin: 35px auto;
+  flex: 1;
 }
 
 h2 {
-    margin-bottom: 25px;
+  margin-bottom: 25px;
 }
 
 /* Lista de tarefas */
 
 .lista-tarefas {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
 
 .tarefa {
-    background-color: white;
-    padding: 22px;
-    border-radius: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  background-color: white;
+  padding: 22px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
 }
 
 .pendente {
-    background-color: #fef3c7;
-    color: #854d0e;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-weight: bold;
+  background-color: #fef3c7;
+  color: #854d0e;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: bold;
 }
 
 .concluida {
-    background-color: #dcfce7;
-    color: #166534;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-weight: bold;
+  background-color: #dcfce7;
+  color: #166534;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: bold;
 }
 
 /* Formulário */
 
 #form-tarefa {
-    margin-bottom: 25px;
+  margin-bottom: 25px;
 }
 
 #form-tarefa label {
-    display: block;
-    margin-bottom: 10px;
-    font-weight: bold;
+  display: block;
+  margin-bottom: 10px;
+  font-weight: bold;
 }
 
 .formulario {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .formulario input {
-    flex: 1;
-    min-width: 0;
-    padding: 14px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 16px;
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
 }
 
 .formulario input:focus {
-    outline: 2px solid #2563eb;
+  outline: 2px solid #2563eb;
 }
 
 .btn-adicionar {
-    background-color: #2563eb;
-    color: white;
-    padding: 14px 20px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+  background-color: #2563eb;
+  color: white;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .btn-adicionar:hover {
-    background-color: #1d4ed8;
+  background-color: #1d4ed8;
 }
 
 .btn-adicionar:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 /* Filtros */
 
 .filtros {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 25px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
 }
 
 .btn-filtro {
-    background-color: #1e3a5f;
-    color: white;
-    padding: 12px 18px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
+  background-color: #1e3a5f;
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
 .btn-filtro:hover {
-    background-color: #2563eb;
+  background-color: #2563eb;
 }
 
-/* Rodada 3 - Validação */
+/* Validação */
 
 .mensagem-erro {
-    color: #b91c1c;
-    font-size: 14px;
-    margin-top: 8px;
+  color: #b91c1c;
+  font-size: 14px;
+  margin-top: 8px;
 }
 
 .formulario input.campo-invalido {
-    border: 2px solid #dc2626;
+  border: 2px solid #dc2626;
 }
 
-/* Rodada 3 - Loading spinner */
+/* Loading spinner */
 
 .spinner {
-    width: 18px;
-    height: 18px;
-    border: 3px solid rgba(255, 255, 255, 0.4);
-    border-top-color: white;
-    border-radius: 50%;
-    animation: girar 0.8s linear infinite;
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
 }
 
 .spinner[hidden] {
-    display: none;
+  display: none;
 }
 
 @keyframes girar {
-    from {
-        transform: rotate(0deg);
-    }
+  from {
+    transform: rotate(0deg);
+  }
 
-    to {
-        transform: rotate(360deg);
-    }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Rodapé */
 
 footer {
-    background-color: #1e3a5f;
-    color: white;
-    text-align: center;
-    padding: 20px;
+  background-color: #1e3a5f;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* RODADA 5 - Botão do tema */
+
+#btn-tema {
+  margin-top: 20px;
+  padding: 10px 18px;
+  background-color: white;
+  color: #1e3a5f;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#btn-tema:hover {
+  background-color: #e2e8f0;
+}
+
+/* RODADA 5 - Dark Mode */
+
+body.dark-mode {
+  background-color: #111827;
+  color: #f1f5f9;
+}
+
+.dark-mode header,
+.dark-mode footer {
+  background-color: #030712;
+}
+
+.dark-mode .tarefa {
+  background-color: #1f2937;
+  color: #f1f5f9;
+  border: 1px solid #475569;
+}
+
+.dark-mode .formulario input {
+  background-color: #1f2937;
+  color: white;
+  border-color: #94a3b8;
+}
+
+.dark-mode .formulario input::placeholder {
+  color: #cbd5e1;
+}
+
+.dark-mode .btn-filtro {
+  background-color: #374151;
+}
+
+.dark-mode .btn-filtro:hover {
+  background-color: #2563eb;
+}
+
+.dark-mode .mensagem-erro {
+  color: #fca5a5;
+}
+
+.dark-mode .formulario input.campo-invalido {
+  border-color: #f87171;
+}
+
+.dark-mode #btn-tema {
+  background-color: #374151;
+  color: white;
+}
+
+.dark-mode #btn-tema:hover {
+  background-color: #475569;
+}
+
+/* Acessibilidade */
+
+button:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 3px;
 }
 
 /* Responsividade */
 
 @media (max-width: 480px) {
-    .formulario {
-        flex-direction: column;
-    }
+  .formulario {
+    flex-direction: column;
+  }
 
-    .formulario input,
-    .btn-adicionar {
-        width: 100%;
-    }
+  .formulario input,
+  .btn-adicionar {
+    width: 100%;
+  }
 
-    .btn-filtro {
-        flex: 1;
-    }
+  .btn-filtro {
+    flex: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .spinner {
-        animation: none;
-    }
+  .spinner {
+    animation: none;
+  }
+
+  body {
+    transition: none;
+  }
 }
